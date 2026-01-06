@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Shippori+Mincho+B1:wght@400;700;800&display=swap');
+
+:root {
+  /* MAGI Color Palette */
+  --bg-primary: #000000;
+  --bg-secondary: #0a0a0a;
+  --color-amber: #FF9900;
+  --color-green: #00FF00;
+  --color-red: #FF0000;
+  --color-text: #ffffff;
+  --color-text-dim: #666666;
+  
+  /* Fonts */
+  --font-mincho: 'Shippori Mincho B1', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--color-text);
+  --color-amber: var(--color-amber);
+  --color-green: var(--color-green);
+  --color-red: var(--color-red);
+  --font-mincho: var(--font-mincho);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  overflow: hidden;
+}
+
+/* 明朝体の縦長変形 */
+.font-mincho-condensed {
+  font-family: var(--font-mincho);
+  font-weight: 800;
+  transform: scaleX(0.7);
+  transform-origin: left center;
+}
+
+/* CRT エフェクト */
+.crt-effect {
+  position: relative;
+}
+
+.crt-effect::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.crt-effect::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.2) 80%,
+    rgba(0, 0, 0, 0.4) 100%
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Glow effects */
+.glow-amber {
+  text-shadow: 0 0 10px var(--color-amber), 0 0 20px var(--color-amber), 0 0 30px var(--color-amber);
+}
+
+.glow-green {
+  text-shadow: 0 0 10px var(--color-green), 0 0 20px var(--color-green), 0 0 30px var(--color-green);
+}
+
+.glow-red {
+  text-shadow: 0 0 10px var(--color-red), 0 0 20px var(--color-red), 0 0 30px var(--color-red);
+}
+
+/* Hexagon border glow */
+.hexagon-glow-amber {
+  filter: drop-shadow(0 0 5px var(--color-amber)) drop-shadow(0 0 10px var(--color-amber));
+}
+
+.hexagon-glow-green {
+  filter: drop-shadow(0 0 5px var(--color-green)) drop-shadow(0 0 10px var(--color-green));
+}
+
+.hexagon-glow-red {
+  filter: drop-shadow(0 0 5px var(--color-red)) drop-shadow(0 0 10px var(--color-red));
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-rotate {
+  animation: rotate 10s linear infinite;
+}
+
+/* Console styling */
+.console-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-amber);
+  font-family: var(--font-mono);
+  caret-color: var(--color-amber);
+}
+
+.console-input::placeholder {
+  color: var(--color-text-dim);
+}
+
+/* Hexagon shape */
+.hexagon {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Emergency mode */
+.emergency-mode {
+  background: linear-gradient(135deg, #1a0000 0%, #330000 100%);
+  animation: emergency-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes emergency-pulse {
+  from { background: linear-gradient(135deg, #1a0000 0%, #330000 100%); }
+  to { background: linear-gradient(135deg, #2a0000 0%, #440000 100%); }
+}
